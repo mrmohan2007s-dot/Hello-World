@@ -1,0 +1,30 @@
+
+name: Daily GitHub Activity
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update activity
+        run: |
+          date +"Daily activity: %Y-%m-%d" > activity.txt
+
+      - name: Commit and push
+        run: |
+          git config user.name "mrmohan2007s-dot"
+          git config user.email "mr.mohan2007s@gmail.com"
+          git add activity.txt
+          git commit -m "Daily activity update" || exit 0
+          git push
